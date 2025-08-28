@@ -95,7 +95,7 @@ namespace pointer_lock {
 				result->Error("UNAVAILABLE", "Couldn't get current cursor position");
 				return;
 			}
-			RECT rect{ cursor_pos.x, cursor_pos.y, cursor_pos.x, cursor_pos.y };
+			RECT rect{ cursor_pos.x - 1, cursor_pos.y - 1, cursor_pos.x + 1, cursor_pos.y + 1 };
 			ClipCursor(&rect);
 			result->Success();
 		}
